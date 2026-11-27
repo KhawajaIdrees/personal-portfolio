@@ -3,16 +3,16 @@
 export default function Experience() {
   const experiences = [
     {
-      date: '2021 – 2022',
-      title: 'Junior Frontend Developer',
-      company: 'WebWave Studios',
-      description: 'Worked on responsive websites and collaborated with design & backend teams.',
+      date: 'Jul – Aug 2025',
+      title: 'AI Web Developer',
+      company: 'Nexium Technologies',
+      description: 'Completed an internship focused on developing AI-integrated web experiences.',
     },
     {
-      date: '2022 – 2023',
-      title: 'Frontend Developer',
-      company: 'Devate Technologies',
-      description: 'Built scalable web apps using React, Next.js and modern tools.',
+      date: 'Jun 2026 – Present',
+      title: 'Internee Web Developer',
+      company: 'Bahria University',
+      description: 'Supporting web-focused initiatives through hands-on learning and practical development.',
     },
     {
       date: '2023 – Present',
@@ -25,7 +25,7 @@ export default function Experience() {
   return (
     <section id="experience" className="section-shell">
       <div className="section-label">
-        <span className="text-xs font-semibold tracking-widest">04</span>
+        <span className="display-face text-[52px] leading-none text-text-secondary md:text-[64px] lg:text-[76px]">04</span>
         <div className="flex items-center gap-4 flex-1">
           <div className="h-px w-12 bg-border-light"></div>
           <h2 className="text-xs font-semibold tracking-widest whitespace-nowrap">EXPERIENCE</h2>
@@ -35,15 +35,18 @@ export default function Experience() {
       <div className="relative border-t border-text-primary">
         <div className="grid gap-8 md:grid-cols-3 md:gap-10">
           {experiences.map((exp, i) => (
-            <div key={i} className="relative pt-5">
+            <div key={i} className="relative pt-7">
               <div className="absolute -top-[5px] left-0 h-2 w-2 rounded-full bg-text-primary"></div>
-              <p className="mb-2 text-[11px] font-bold text-text-secondary">{exp.date}</p>
-              <h4 className="mb-1 text-[13px] font-bold text-text-secondary">{exp.title}</h4>
-              <p className="mb-2 text-[11px] font-bold text-text-secondary">{exp.company}</p>
-              <p className="max-w-xs text-[11px] leading-[1.5] text-text-secondary">
+              <p className="display-face mb-5 text-[52px] leading-none text-text-primary md:text-[64px] lg:text-[76px]">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <p className="mb-3 text-[12px] font-bold text-text-secondary md:text-[13px]">{exp.date}</p>
+              <h4 className="mb-2 text-[17px] font-bold text-text-primary md:text-[19px]">{exp.title}</h4>
+              <p className="mb-3 text-[12px] font-bold text-text-secondary md:text-[13px]">{exp.company}</p>
+              <p className="max-w-xs text-[12px] leading-[1.7] text-text-secondary md:text-[13px]">
                 {exp.description}
               </p>
-              </div>
+            </div>
           ))}
         </div>
       </div>

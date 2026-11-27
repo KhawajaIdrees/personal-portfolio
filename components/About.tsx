@@ -43,7 +43,7 @@ export default function About() {
       }`}
     >
       <div className="section-label about-section-label relative z-10">
-        <span className="text-xs font-semibold tracking-widest">01</span>
+        <span className="display-face text-[52px] leading-none text-text-secondary md:text-[64px] lg:text-[76px]">01</span>
         <div className="flex items-center gap-4 flex-1">
           <div className="h-px w-12 bg-border-light"></div>
           <h2 className="text-xs font-semibold tracking-widest whitespace-nowrap">ABOUT ME</h2>

@@ -37,7 +37,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section-shell">
       <div className="section-label">
-        <span className="text-xs font-semibold tracking-widest">06</span>
+        <span className="display-face text-[52px] leading-none text-text-secondary md:text-[64px] lg:text-[76px]">06</span>
         <div className="flex items-center gap-4 flex-1">
           <div className="h-px w-12 bg-border-light"></div>
           <h2 className="text-xs font-semibold tracking-widest whitespace-nowrap">LET&apos;S WORK TOGETHER</h2>

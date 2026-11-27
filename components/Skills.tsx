@@ -23,7 +23,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section-shell py-14">
       <div className="section-label">
-        <span className="text-xs font-semibold tracking-widest">02</span>
+        <span className="display-face text-[52px] leading-none text-text-secondary md:text-[64px] lg:text-[76px]">02</span>
         <div className="flex items-center gap-4 flex-1">
           <div className="h-px w-12 bg-border-light"></div>
           <h2 className="text-xs font-semibold tracking-widest whitespace-nowrap">SKILLS</h2>

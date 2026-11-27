@@ -78,11 +78,17 @@ export default function Connect() {
     <section id="connect" className="section-shell">
       <div className="grid items-center gap-12 md:grid-cols-[.65fr_1.35fr]">
         <div>
-          <div className="section-label mb-8"><span>05</span><span>LET&apos;S CONNECT</span></div>
-          <h2 className="editorial-face mb-4 text-[26px] leading-tight md:text-[27px]">
+          <div className="section-label mb-8">
+            <span className="display-face text-[52px] leading-none text-text-secondary md:text-[64px] lg:text-[76px]">05</span>
+            <div className="flex items-center gap-4 flex-1">
+              <div className="h-px w-12 bg-border-light"></div>
+              <h2 className="text-xs font-semibold tracking-widest whitespace-nowrap">LET&apos;S CONNECT</h2>
+            </div>
+          </div>
+          <h2 className="editorial-face mb-4 text-[32px] leading-tight md:text-[36px]">
             Let&apos;s build something amazing together.
           </h2>
-          <p className="text-xs leading-relaxed text-text-secondary">
+          <p className="text-sm leading-relaxed text-text-secondary md:text-base">
             I&apos;m always open to new opportunities and exciting projects.
           </p>
         </div>

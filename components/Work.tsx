@@ -15,7 +15,7 @@ export default function Work() {
   return (
     <section id="work" className="section-shell">
       <div className="section-label">
-        <span className="text-xs font-semibold tracking-widest">03</span>
+        <span className="display-face text-[52px] leading-none text-text-secondary md:text-[64px] lg:text-[76px]">03</span>
         <div className="flex items-center gap-4 flex-1">
           <div className="h-px w-12 bg-border-light"></div>
           <h2 className="text-xs font-semibold tracking-widest whitespace-nowrap">SELECTED WORK</h2>
