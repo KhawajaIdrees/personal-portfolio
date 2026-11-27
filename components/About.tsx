@@ -50,9 +50,9 @@ export default function About() {
         </div>
       </div>
 
-      <div className="relative z-10 grid items-start gap-14 md:grid-cols-[.72fr_1.28fr] md:gap-20">
+      <div className="relative z-10 grid items-start gap-14 max-md:text-center md:grid-cols-[.72fr_1.28fr] md:gap-20">
         <div
-          className={`transition-all duration-700 delay-100 ease-out ${
+          className={`mx-auto transition-all duration-700 delay-100 ease-out ${
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
           }`}
         >
@@ -68,12 +68,12 @@ export default function About() {
             alt="Khawaja Idrees signature"
             width={190}
             height={78}
-            className="h-auto w-[190px] object-contain object-left opacity-70"
+            className="mx-auto h-auto w-[190px] object-contain object-left opacity-70 md:mx-0"
           />
         </div>
 
         <div
-          className={`flex flex-col items-start pt-1 transition-all duration-700 delay-200 ease-out md:border-l md:border-border-light md:pl-10 md:pt-2 ${
+          className={`flex flex-col items-start pt-1 max-md:mx-auto max-md:items-center max-md:text-center transition-all duration-700 delay-200 ease-out md:border-l md:border-border-light md:pl-10 md:pt-2 ${
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
           }`}
         >
@@ -87,7 +87,7 @@ export default function About() {
                 <div
                   key={row.label}
                   style={{ transitionDelay: isVisible ? `${300 + index * 120}ms` : '0ms' }}
-                  className={`flex items-start gap-4 transition-all duration-500 ease-out ${
+                  className={`flex items-start justify-center gap-4 transition-all duration-500 ease-out md:justify-start ${
                     isVisible ? 'translate-x-0 opacity-100' : 'translate-x-3 opacity-0'
                   }`}
                 >

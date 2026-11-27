@@ -76,7 +76,7 @@ export default function Connect() {
 
   return (
     <section id="connect" className="section-shell">
-      <div className="grid items-center gap-12 md:grid-cols-[.65fr_1.35fr]">
+      <div className="grid items-center gap-12 max-md:text-center md:grid-cols-[.65fr_1.35fr]">
         <div>
           <div className="section-label mb-8">
             <span className="display-face text-[52px] leading-none text-text-secondary md:text-[64px] lg:text-[76px]">05</span>
@@ -106,15 +106,15 @@ export default function Connect() {
                 rel={card.isExternal ? 'noopener noreferrer' : undefined}
                 className="min-h-[150px] border border-border-light p-6 transition-smooth hover:-translate-y-1 hover:bg-white/30 group"
               >
-                <Icon size={26} className="mb-5" strokeWidth={1.5} />
+                <Icon size={26} className="mx-auto mb-5 md:mx-0" strokeWidth={1.5} />
                 <p className="mb-2 text-xs font-bold tracking-widest text-text-secondary md:text-sm">{card.label}</p>
                 {card.value && (
                   <p className="mb-4 text-xs leading-relaxed text-text-secondary md:text-sm">{card.value}</p>
                 )}
                 {card.isDownload ? (
-                  <Download size={14} className="text-text-primary opacity-60" />
+                  <Download size={14} className="mx-auto text-text-primary opacity-60 md:mx-0" />
                 ) : (
-                  <ArrowRight size={14} className="text-text-primary opacity-60" />
+                  <ArrowRight size={14} className="mx-auto text-text-primary opacity-60 md:mx-0" />
                 )}
               </a>
             )

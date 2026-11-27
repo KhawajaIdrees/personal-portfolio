@@ -33,7 +33,7 @@ export default function Experience() {
       </div>
 
       <div className="relative border-t border-text-primary">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-10">
+        <div className="grid grid-cols-1 gap-10 max-md:text-center md:grid-cols-3 md:gap-10">
           {experiences.map((exp, i) => (
             <div key={i} className="relative pt-7">
               <div className="absolute -top-[5px] left-0 h-2 w-2 rounded-full bg-text-primary"></div>
@@ -43,7 +43,7 @@ export default function Experience() {
               <p className="mb-3 text-[12px] font-bold text-text-secondary md:text-[13px]">{exp.date}</p>
               <h4 className="mb-2 text-[17px] font-bold text-text-primary md:text-[19px]">{exp.title}</h4>
               <p className="mb-3 text-[12px] font-bold text-text-secondary md:text-[13px]">{exp.company}</p>
-              <p className="max-w-xs text-[12px] leading-[1.7] text-text-secondary md:text-[13px]">
+              <p className="mx-auto max-w-xs text-[12px] leading-[1.7] text-text-secondary md:mx-0 md:text-[13px]">
                 {exp.description}
               </p>
             </div>

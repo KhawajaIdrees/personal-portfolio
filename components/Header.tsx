@@ -53,7 +53,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setIsMenuOpen((open) => !open)}
-          className="ml-auto hidden h-11 w-11 items-center justify-center rounded-[3px] border border-border-light text-text-primary transition-smooth hover:border-text-primary max-[900px]:flex"
+          className="ml-auto hidden h-11 w-11 items-center justify-center text-text-primary transition-smooth max-[900px]:flex"
           aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isMenuOpen}
         >

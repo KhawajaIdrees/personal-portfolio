@@ -44,7 +44,7 @@ export default function Contact() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-[.9fr_.8fr_1.3fr] md:gap-12">
+      <div className="grid grid-cols-1 gap-10 max-md:text-center md:grid-cols-[.9fr_.8fr_1.3fr] md:gap-12">
         <div>
           <h3 className="editorial-face mb-5 text-[32px] leading-tight md:text-[38px]">
             Have a project in mind or want to say hello?
@@ -54,16 +54,16 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="space-y-5 text-sm md:text-base">
-          <div className="flex items-start gap-3">
+        <div className="mx-auto space-y-5 text-sm max-md:w-full md:text-base">
+          <div className="flex items-start justify-center gap-3 md:justify-start">
             <Mail size={18} className="mt-1 opacity-70 flex-shrink-0" />
             <span>khwajaidrees22@gmail.com</span>
           </div>
-          <div className="flex items-start gap-3">
+          <div className="flex items-start justify-center gap-3 md:justify-start">
             <Phone size={18} className="mt-1 opacity-70 flex-shrink-0" />
             <span>+92 312 4567890</span>
           </div>
-          <div className="flex items-start gap-3">
+          <div className="flex items-start justify-center gap-3 md:justify-start">
             <MapPin size={18} className="mt-1 opacity-70 flex-shrink-0" />
             <span>Based, Pakistan</span>
           </div>
