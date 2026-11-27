@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { GraduationCap, MapPin, Folder } from 'lucide-react'
 import Image from 'next/image'
 
 export default function About() {
@@ -9,9 +8,9 @@ export default function About() {
   const [isVisible, setIsVisible] = useState(false)
 
   const infoRows = [
-    { icon: GraduationCap, label: 'EDUCATION', value: 'BS Information Technology' },
-    { icon: Folder, label: 'PROJECTS', value: '5+ completed' },
-    { icon: MapPin, label: 'LOCATION', value: 'Based, Pakistan' },
+    { label: 'EDUCATION', value: 'BS Information Technology' },
+    { label: 'PROJECTS', value: '5+ completed' },
+    { label: 'LOCATION', value: 'Based, Pakistan' },
   ]
 
   useEffect(() => {
@@ -57,18 +56,18 @@ export default function About() {
           }`}
         >
           <h3 className="editorial-face mb-7 max-w-xl text-[32px] leading-[1.12] max-md:text-[28px] md:text-5xl">
-            I&apos;m a passionate developer who loves<br className="hidden md:block" />
+            I&apos;m a passionate developer who loves <br className="hidden md:block" />
             turning ideas into <strong>real products.</strong>
           </h3>
-          <p className="mb-9 max-w-md text-sm leading-[1.8] text-text-secondary md:text-base">
-            I enjoy building responsive websites with great user experiences. I focus on writing clean code, paying attention to details and constantly learning new technologies.
+          <p className="editorial-face mb-9 max-w-md text-xl leading-[1.35] text-text-secondary md:text-2xl">
+            My stack includes React, Next.js, ASP.NET, and MERN, with MongoDB, Supabase, and SQL for building responsive web experiences.
           </p>
           <Image
             src="/about-sign.png"
             alt="Khawaja Idrees signature"
             width={190}
             height={78}
-            className="mx-auto h-auto w-[190px] object-contain object-left opacity-70 md:mx-0"
+            className="mx-auto hidden h-auto w-[190px] object-contain object-left opacity-70 md:mx-0 md:block"
           />
         </div>
 
@@ -77,25 +76,18 @@ export default function About() {
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
           }`}
         >
-          <p className="mb-10 max-w-lg text-sm leading-[1.9] text-text-secondary md:mb-12 md:text-base">
-            I’m always exploring, learning and improving my skills. Outside of coding, I enjoy working on personal projects, reading, and staying up to date with the latest in tech.
-          </p>
-          <div className="flex w-full max-w-lg flex-col gap-7 md:gap-8">
+          <div className="w-full max-w-lg space-y-3">
             {infoRows.map((row, index) => {
-              const Icon = row.icon
               return (
                 <div
                   key={row.label}
                   style={{ transitionDelay: isVisible ? `${300 + index * 120}ms` : '0ms' }}
-                  className={`flex items-start justify-center gap-4 transition-all duration-500 ease-out md:justify-start ${
+                  className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] items-center gap-x-8 py-2 text-left transition-all duration-500 ease-out sm:gap-x-16 ${
                     isVisible ? 'translate-x-0 opacity-100' : 'translate-x-3 opacity-0'
                   }`}
                 >
-                  <Icon size={18} className="mt-0.5 shrink-0 text-text-secondary" strokeWidth={1.4} aria-hidden="true" />
-                  <div>
-                    <p className="mb-1 text-[10px] font-semibold tracking-widest text-text-secondary">{row.label}</p>
-                    <p className="text-sm font-normal leading-relaxed md:text-base">{row.value}</p>
-                  </div>
+                  <p className="editorial-face shrink-0 text-xl leading-[1.35] text-text-secondary md:text-2xl">{row.label}</p>
+                  <p className="text-right text-sm font-normal leading-relaxed md:text-base">{row.value}</p>
                 </div>
               )
             })}
@@ -103,11 +95,6 @@ export default function About() {
         </div>
       </div>
 
-      <div className="about-watermark" aria-hidden="true">
-        <span className="about-watermark-monogram">Ki</span>
-        <span className="about-watermark-motto">BUILD · LEARN · GROW</span>
-        <span className="about-watermark-diagonal" />
-      </div>
     </section>
   )
 }

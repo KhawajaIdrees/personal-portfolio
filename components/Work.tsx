@@ -1,6 +1,6 @@
 'use client'
 
-import { ExternalLink } from 'lucide-react'
+import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import Image from 'next/image'
 
 export default function Work() {
@@ -75,10 +75,11 @@ export default function Work() {
             </div>
 
             {/* Project Name */}
-            <div className="col-start-2 row-start-1 flex justify-end text-right md:col-start-3 md:row-start-1 md:justify-start md:text-left">
+            <div className="col-start-2 row-start-1 flex items-center justify-end gap-1 text-right md:col-start-3 md:row-start-1 md:justify-start md:gap-2 md:text-left">
               <h3 className="display-face whitespace-nowrap text-[24px] leading-none transition-smooth group-hover:text-cream group-focus-visible:text-cream max-md:max-w-[170px] md:max-w-none md:text-[40px] lg:text-[52px]">
                 {project.name}
               </h3>
+              <ArrowUpRight size={18} strokeWidth={1.6} className="shrink-0 md:h-5 md:w-5" aria-hidden="true" />
             </div>
 
             {project.preview && (
@@ -96,10 +97,6 @@ export default function Work() {
               </div>
             )}
 
-            {/* Link Button */}
-            <div className="hidden col-start-2 row-start-1 justify-end text-text-primary transition-smooth group-hover:text-cream group-focus-visible:text-cream md:col-start-4 md:row-start-1 md:flex">
-              <ExternalLink size={20} strokeWidth={1.5} />
-            </div>
           </a>
         ))}
       </div>
