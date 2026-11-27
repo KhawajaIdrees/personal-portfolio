@@ -48,15 +48,15 @@ export default function Connect() {
     {
       icon: Github,
       label: 'GitHub',
-      value: 'github.com/khwajaidrees',
-      href: 'https://github.com/khwajaidrees',
+      value: '',
+      href: 'https://github.com/KhawajaIdrees',
       isExternal: true,
     },
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      value: 'linkedin.com/in/khwajaidrees',
-      href: 'https://linkedin.com/in/khwajaidrees',
+      value: '',
+      href: 'https://www.linkedin.com/in/khawaja-idrees-227a0b330/',
       isExternal: true,
     },
     {
@@ -85,10 +85,10 @@ export default function Connect() {
               <h2 className="text-xs font-semibold tracking-widest whitespace-nowrap">LET&apos;S CONNECT</h2>
             </div>
           </div>
-          <h2 className="editorial-face mb-4 text-[32px] leading-tight md:text-[36px]">
+          <h2 className="editorial-face mb-5 text-[38px] leading-tight md:text-[46px]">
             Let&apos;s build something amazing together.
           </h2>
-          <p className="text-sm leading-relaxed text-text-secondary md:text-base">
+          <p className="text-base leading-relaxed text-text-secondary md:text-lg">
             I&apos;m always open to new opportunities and exciting projects.
           </p>
         </div>
@@ -104,11 +104,13 @@ export default function Connect() {
                 onClick={card.onClick ? (e) => { e.preventDefault(); card.onClick?.() } : undefined}
                 target={card.isExternal ? '_blank' : undefined}
                 rel={card.isExternal ? 'noopener noreferrer' : undefined}
-                className="min-h-[125px] border border-border-light p-5 transition-smooth hover:-translate-y-1 hover:bg-white/30 group"
+                className="min-h-[150px] border border-border-light p-6 transition-smooth hover:-translate-y-1 hover:bg-white/30 group"
               >
-                <Icon size={22} className="mb-4" strokeWidth={1.5} />
-                <p className="mb-2 text-[10px] font-bold tracking-widest text-text-secondary">{card.label}</p>
-                <p className="mb-3 text-[10px] leading-relaxed text-text-secondary">{card.value}</p>
+                <Icon size={26} className="mb-5" strokeWidth={1.5} />
+                <p className="mb-2 text-xs font-bold tracking-widest text-text-secondary md:text-sm">{card.label}</p>
+                {card.value && (
+                  <p className="mb-4 text-xs leading-relaxed text-text-secondary md:text-sm">{card.value}</p>
+                )}
                 {card.isDownload ? (
                   <Download size={14} className="text-text-primary opacity-60" />
                 ) : (

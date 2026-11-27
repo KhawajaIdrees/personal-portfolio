@@ -46,25 +46,25 @@ export default function Contact() {
 
       <div className="grid gap-12 md:grid-cols-[.9fr_.8fr_1.3fr]">
         <div>
-          <h3 className="editorial-face mb-4 text-[25px] leading-tight md:text-[26px]">
+          <h3 className="editorial-face mb-5 text-[32px] leading-tight md:text-[38px]">
             Have a project in mind or want to say hello?
           </h3>
-          <p className="text-xs text-text-secondary">
+          <p className="text-sm text-text-secondary md:text-base">
             Feel free to reach out. I&apos;ll get back to you soon!
           </p>
         </div>
 
-        <div className="space-y-4 text-[12px]">
+        <div className="space-y-5 text-sm md:text-base">
           <div className="flex items-start gap-3">
-            <Mail size={16} className="mt-1 opacity-70 flex-shrink-0" />
+            <Mail size={18} className="mt-1 opacity-70 flex-shrink-0" />
             <span>khwajaidrees22@gmail.com</span>
           </div>
           <div className="flex items-start gap-3">
-            <Phone size={16} className="mt-1 opacity-70 flex-shrink-0" />
+            <Phone size={18} className="mt-1 opacity-70 flex-shrink-0" />
             <span>+92 312 4567890</span>
           </div>
           <div className="flex items-start gap-3">
-            <MapPin size={16} className="mt-1 opacity-70 flex-shrink-0" />
+            <MapPin size={18} className="mt-1 opacity-70 flex-shrink-0" />
             <span>Based, Pakistan</span>
           </div>
         </div>
@@ -77,7 +77,7 @@ export default function Contact() {
               placeholder="Your Name"
               value={formData.name}
               onChange={handleChange}
-              className="w-full border border-border-light bg-white/30 px-3 py-3 text-xs transition-smooth placeholder:text-text-secondary/70 focus:border-text-primary focus:outline-none"
+              className="w-full border border-border-light bg-white/30 px-4 py-4 text-sm transition-smooth placeholder:text-text-secondary/70 focus:border-text-primary focus:outline-none md:text-base"
             />
             <input
               type="email"
@@ -85,7 +85,7 @@ export default function Contact() {
               placeholder="Your Email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full border border-border-light bg-white/30 px-3 py-3 text-xs transition-smooth placeholder:text-text-secondary/70 focus:border-text-primary focus:outline-none"
+              className="w-full border border-border-light bg-white/30 px-4 py-4 text-sm transition-smooth placeholder:text-text-secondary/70 focus:border-text-primary focus:outline-none md:text-base"
             />
             <textarea
               name="message"
@@ -93,11 +93,11 @@ export default function Contact() {
               rows={4}
               value={formData.message}
               onChange={handleChange}
-              className="w-full resize-none border border-border-light bg-white/30 px-3 py-3 text-xs transition-smooth placeholder:text-text-secondary/70 focus:border-text-primary focus:outline-none"
+              className="w-full resize-none border border-border-light bg-white/30 px-4 py-4 text-sm transition-smooth placeholder:text-text-secondary/70 focus:border-text-primary focus:outline-none md:text-base"
             ></textarea>
             <button
               type="submit"
-              className="mt-2 flex w-full items-center justify-center gap-2 bg-text-primary px-6 py-3 text-[10px] font-bold text-cream transition-smooth hover:-translate-y-1"
+              className="mt-2 flex w-full items-center justify-center gap-2 bg-text-primary px-6 py-4 text-xs font-bold text-cream transition-smooth hover:-translate-y-1 md:text-sm"
             >
               SEND MESSAGE
               <ArrowRight size={14} />
