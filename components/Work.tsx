@@ -58,7 +58,7 @@ export default function Work() {
               const badge = row.querySelector<HTMLElement>('.live-website-cursor')
               if (badge) badge.style.opacity = '0'
             }}
-            className={`group relative mx-3 grid min-h-[100px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 rounded-sm border-b border-border-light px-4 py-3 transition-smooth hover:z-10 hover:rounded-md hover:border-white/30 hover:bg-[#111111] hover:text-cream focus-visible:z-10 focus-visible:rounded-md focus-visible:border-white/30 focus-visible:bg-[#111111] focus-visible:text-cream md:mx-4 md:min-h-[100px] md:grid-cols-[.95fr_144px_1.8fr_20px] md:gap-3 md:px-5 md:py-1 lg:grid-cols-[.95fr_208px_1.8fr_20px] ${project.preview ? 'md:hover:min-h-[144px] md:focus-visible:min-h-[144px] lg:hover:min-h-[168px] lg:focus-visible:min-h-[168px]' : ''}`}
+            className={`group relative mx-0 grid min-h-[100px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-sm border-b border-border-light px-3 py-4 transition-smooth hover:z-10 hover:rounded-md hover:border-white/30 hover:bg-[#111111] hover:text-cream focus-visible:z-10 focus-visible:rounded-md focus-visible:border-white/30 focus-visible:bg-[#111111] focus-visible:text-cream md:mx-4 md:min-h-[100px] md:grid-cols-[.95fr_144px_1.8fr_20px] md:gap-3 md:px-5 md:py-1 lg:grid-cols-[.95fr_208px_1.8fr_20px] ${project.preview ? 'md:hover:min-h-[144px] md:focus-visible:min-h-[144px] lg:hover:min-h-[168px] lg:focus-visible:min-h-[168px]' : ''}`}
           >
             {/* Meta */}
             <div className="col-span-2 font-mono text-base font-normal text-text-secondary transition-smooth group-hover:text-cream group-focus-visible:text-cream md:col-span-1 md:col-start-1 md:row-start-1 md:text-sm lg:text-lg">
@@ -76,7 +76,7 @@ export default function Work() {
 
             {/* Project Name */}
             <div className="col-start-1 row-start-2 md:col-start-3 md:row-start-1">
-              <h3 className="display-face text-[36px] leading-none transition-smooth group-hover:text-cream group-focus-visible:text-cream md:text-[40px] lg:text-[52px]">
+              <h3 className="display-face break-words text-[28px] leading-none transition-smooth group-hover:text-cream group-focus-visible:text-cream max-md:max-w-[220px] md:text-[40px] lg:text-[52px]">
                 {project.name}
               </h3>
             </div>

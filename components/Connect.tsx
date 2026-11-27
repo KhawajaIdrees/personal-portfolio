@@ -93,7 +93,7 @@ export default function Connect() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2">
           {connectCards.map((card, i) => {
             const Icon = card.icon
             

@@ -102,7 +102,7 @@ export default function Hero() {
       <div className="z-10 flex w-full max-w-6xl flex-col items-center">
         <h3 className="mb-7 text-lg font-semibold tracking-[.1em]">HELLO, I&apos;M</h3>
         
-        <h1 className="display-face mb-7 w-full whitespace-nowrap text-[clamp(5.25rem,10vw,10rem)] leading-[.88] tracking-[.01em] animate-fadeInUp max-md:text-[15vw]">
+        <h1 className="display-face mb-7 w-full whitespace-nowrap text-[clamp(5.25rem,10vw,10rem)] leading-[.88] tracking-[.01em] animate-fadeInUp max-md:text-[clamp(2.7rem,13vw,5rem)]">
           KHAWAJA IDREES
         </h1>
 

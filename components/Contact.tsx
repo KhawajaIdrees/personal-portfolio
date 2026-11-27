@@ -44,7 +44,7 @@ export default function Contact() {
         </div>
       </div>
 
-      <div className="grid gap-12 md:grid-cols-[.9fr_.8fr_1.3fr]">
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-[.9fr_.8fr_1.3fr] md:gap-12">
         <div>
           <h3 className="editorial-face mb-5 text-[32px] leading-tight md:text-[38px]">
             Have a project in mind or want to say hello?
@@ -108,7 +108,7 @@ export default function Contact() {
 
       {/* Success Message */}
       {showSuccess && (
-        <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-text-primary text-cream px-12 py-8 rounded z-50 animate-slideIn text-center">
+        <div className="fixed left-1/2 top-1/2 z-50 max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 rounded bg-text-primary px-6 py-8 text-center text-cream animate-slideIn md:px-12">
           <p className="text-sm font-semibold">Message sent successfully! I&apos;ll get back to you soon.</p>
         </div>
       )}

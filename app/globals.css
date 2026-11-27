@@ -27,6 +27,17 @@ body {
   line-height: 1.6;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
+.site-main,
+.site-main > section,
+.site-main > footer {
+  min-width: 0;
+}
+
 .site-cursor {
   position: fixed;
   z-index: 100;
@@ -241,6 +252,15 @@ body {
   .about-watermark-monogram { right: 2px; bottom: 6px; font-size: 9.5rem; }
   .about-watermark-motto { top: -170px; right: -10px; font-size: 9px; }
   .about-watermark-diagonal { bottom: 17%; left: 3%; width: 32%; }
+}
+
+@media (max-width: 380px) {
+  .section-shell { padding-inline: 16px; }
+  .section-label { gap: 7px; }
+  .section-label .h-px { width: 32px; }
+  .hero-section { padding-inline: 16px; }
+  .nav { column-gap: .5rem; }
+  .msg-e { font-size: .875rem; }
 }
 
 .sidebar-mark{

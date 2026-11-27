@@ -56,8 +56,8 @@ export default function About() {
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
           }`}
         >
-          <h3 className="editorial-face mb-7 max-w-xl text-4xl leading-[1.12] md:text-5xl">
-            I&apos;m a passionate developer who loves<br />
+          <h3 className="editorial-face mb-7 max-w-xl text-[32px] leading-[1.12] max-md:text-[28px] md:text-5xl">
+            I&apos;m a passionate developer who loves<br className="hidden md:block" />
             turning ideas into <strong>real products.</strong>
           </h3>
           <p className="mb-9 max-w-md text-sm leading-[1.8] text-text-secondary md:text-base">

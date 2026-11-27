@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { Viewport } from 'next'
 import CustomCursor from '../components/CustomCursor'
 import './globals.css'
 
@@ -7,6 +8,12 @@ export const metadata: Metadata = {
   description: 'Professional portfolio of Khawaja Idrees, a passionate frontend developer with 3+ years of experience in building modern web applications.',
   keywords: 'Frontend Developer, React, Next.js, TypeScript, UI/UX, Web Development, Pakistan',
   authors: [{ name: 'Khawaja Idrees' }],
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
 }
 
 export default function RootLayout({
