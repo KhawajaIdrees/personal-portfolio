@@ -12,9 +12,10 @@ const config: Config = {
       },
       colors: {
         'cream': 'var(--paper)',
-        'text-primary': '#000000',
-        'text-secondary': '#555555',
-        'border-light': '#D9D5D1',
+        'text-primary': 'var(--ink)',
+        'text-secondary': 'var(--muted)',
+        'border-light': 'var(--line)',
+        'surface': 'var(--surface)',
       },
       fontFamily: {
         'sans': ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],

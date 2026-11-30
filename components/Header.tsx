@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Mail, Menu, X } from 'lucide-react'
+import ThemeToggle from './ThemeToggle'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -50,15 +51,18 @@ export default function Header() {
           <span className="contact-label text-cream transition-smooth">CONTACT</span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen((open) => !open)}
-          className="ml-auto hidden h-11 w-11 items-center justify-center text-text-primary transition-smooth max-[900px]:flex"
-          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={isMenuOpen}
-        >
-          {isMenuOpen ? <X size={22} strokeWidth={1.8} /> : <Menu size={22} strokeWidth={1.8} />}
-        </button>
+        <div className="ml-auto hidden items-center gap-2 max-[900px]:flex">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            className="flex h-11 w-11 items-center justify-center text-text-primary transition-smooth"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+          >
+            {isMenuOpen ? <X size={22} strokeWidth={1.8} /> : <Menu size={22} strokeWidth={1.8} />}
+          </button>
+        </div>
       </div>
 
       {isMenuOpen && (

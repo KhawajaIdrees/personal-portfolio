@@ -104,7 +104,7 @@ export default function Connect() {
                 onClick={card.onClick ? (e) => { e.preventDefault(); card.onClick?.() } : undefined}
                 target={card.isExternal ? '_blank' : undefined}
                 rel={card.isExternal ? 'noopener noreferrer' : undefined}
-                className="min-h-[150px] border border-border-light p-6 transition-smooth hover:-translate-y-1 hover:bg-white/30 group"
+                className="min-h-[150px] border border-border-light p-6 transition-smooth hover:-translate-y-1 hover:bg-surface group"
               >
                 <Icon size={26} className="mx-auto mb-5 md:mx-0" strokeWidth={1.5} />
                 <p className="mb-2 text-xs font-bold tracking-widest text-text-secondary md:text-sm">{card.label}</p>

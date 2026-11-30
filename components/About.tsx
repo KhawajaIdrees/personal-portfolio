@@ -67,7 +67,7 @@ export default function About() {
             alt="Khawaja Idrees signature"
             width={190}
             height={78}
-            className="mx-auto hidden h-auto w-[190px] object-contain object-left opacity-70 md:mx-0 md:block"
+            className="about-signature mx-auto hidden h-auto w-[190px] object-contain object-left opacity-70 md:mx-0 md:block"
           />
         </div>
 

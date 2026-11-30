@@ -10,10 +10,22 @@
 
 :root {
   --paper: rgb(235, 233, 228);
-  --ink: #050505;
+  --cursor-paper: var(--paper);
+  --ink: #111111;
   --muted: #555555;
   --line: #d9d5d1;
+  --surface: rgba(255, 255, 255, 0.35);
   --rail: 80px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #151515;
+  --cursor-paper: rgb(235, 233, 228);
+  --ink: #f3f0e9;
+  --muted: #c4c0b8;
+  --line: #41403d;
+  --surface: rgba(255, 255, 255, 0.07);
 }
 
 html {
@@ -24,6 +36,7 @@ body {
   font-family: 'Manrope', Arial, Helvetica, sans-serif;
   background: var(--paper);
   color: var(--ink);
+  font-weight: 600;
   line-height: 1.6;
 }
 
@@ -44,7 +57,7 @@ svg {
   width: 16px;
   height: 16px;
   border-radius: 4px;
-  background: var(--paper);
+  background: var(--cursor-paper);
   opacity: 0;
   pointer-events: none;
   mix-blend-mode: difference;
@@ -53,7 +66,7 @@ svg {
   will-change: left, top;
 }
 
-.site-cursor-on-dark { background: var(--paper); }
+.site-cursor-on-dark { background: var(--cursor-paper); }
 
 .live-website-cursor {
   transition: left .36s cubic-bezier(.22, 1, .36, 1), top .36s cubic-bezier(.22, 1, .36, 1), opacity .12s ease;
@@ -93,7 +106,7 @@ svg {
 }
 
 .nav-pill::before {
-  background: rgba(0, 0, 0, 1);
+  background: var(--ink);
 }
 
 .nav-pill:hover::before,
@@ -163,6 +176,10 @@ svg {
 .sidebar-mark { font-family: 'Monotype Corsiva', 'Edwardian Script ITC', 'Kunstler Script', 'Segoe Script', cursive; font-size: 34px; font-style: italic; font-weight: 400; line-height: 1; letter-spacing: -.08em; }
 .hairline { height: 1px; background: var(--ink); }
 .focus-ring:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+:root[data-theme='dark'] .about-signature {
+  filter: invert(1);
+}
 
 @keyframes fadeInUp {
   from {

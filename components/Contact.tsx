@@ -61,7 +61,7 @@ export default function Contact() {
           </div>
           <div className="flex items-start justify-center gap-3 md:justify-start">
             <Phone size={18} className="mt-1 opacity-70 flex-shrink-0" />
-            <span>+92 312 4567890</span>
+            <span>+92 3445585445</span>
           </div>
           <div className="flex items-start justify-center gap-3 md:justify-start">
             <MapPin size={18} className="mt-1 opacity-70 flex-shrink-0" />
@@ -77,7 +77,7 @@ export default function Contact() {
               placeholder="Your Name"
               value={formData.name}
               onChange={handleChange}
-              className="w-full border border-border-light bg-white/30 px-4 py-4 text-sm transition-smooth placeholder:text-text-secondary/70 focus:border-text-primary focus:outline-none md:text-base"
+              className="w-full border border-border-light bg-surface px-4 py-4 text-sm transition-smooth placeholder:text-text-secondary focus:border-text-primary focus:outline-none md:text-base"
             />
             <input
               type="email"
@@ -85,7 +85,7 @@ export default function Contact() {
               placeholder="Your Email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full border border-border-light bg-white/30 px-4 py-4 text-sm transition-smooth placeholder:text-text-secondary/70 focus:border-text-primary focus:outline-none md:text-base"
+              className="w-full border border-border-light bg-surface px-4 py-4 text-sm transition-smooth placeholder:text-text-secondary focus:border-text-primary focus:outline-none md:text-base"
             />
             <textarea
               name="message"
@@ -93,7 +93,7 @@ export default function Contact() {
               rows={4}
               value={formData.message}
               onChange={handleChange}
-              className="w-full resize-none border border-border-light bg-white/30 px-4 py-4 text-sm transition-smooth placeholder:text-text-secondary/70 focus:border-text-primary focus:outline-none md:text-base"
+              className="w-full resize-none border border-border-light bg-surface px-4 py-4 text-sm transition-smooth placeholder:text-text-secondary focus:border-text-primary focus:outline-none md:text-base"
             ></textarea>
             <button
               type="submit"
