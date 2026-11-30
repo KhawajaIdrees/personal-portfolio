@@ -25,12 +25,13 @@ export default function Header() {
   return (
     <header className="absolute left-[var(--rail)] right-0 top-0 z-40 bg-cream max-[900px]:left-0">
       <div className="grid grid-cols-[auto_1fr_auto] items-center gap-6 px-8 py-5 max-[900px]:flex max-[900px]:items-center max-[900px]:justify-between max-[900px]:px-5 max-[900px]:py-3 lg:px-12">
-        <div className="flex items-center gap-2 whitespace-nowrap rounded-[3px] border border-border-light px-3 py-[10px] text-xs font-semibold text-text-secondary transition-smooth hover:border-text-primary max-[900px]:hidden">
-          <Mail size={15} strokeWidth={2} />
-          <a href="mailto:khwajaidrees22@gmail.com" className="hover:opacity-60 transition-smooth">
-            khwajaidrees22@gmail.com
-          </a>
-        </div>
+        <a
+          href="mailto:khwajaidrees22@gmail.com"
+          className="flex items-center gap-2 whitespace-nowrap rounded-[3px] border border-border-light px-4 py-3 text-sm font-bold text-text-primary transition-smooth hover:border-text-primary max-[900px]:hidden"
+        >
+          <Mail size={17} strokeWidth={2} />
+          <span>khwajaidrees22@gmail.com</span>
+        </a>
 
         <nav className="flex items-center justify-self-center gap-3 text-sm uppercase text-text-secondary max-[900px]:hidden">
           {navItems.map((item) => (
@@ -77,6 +78,14 @@ export default function Header() {
               {item.label}
             </button>
           ))}
+          <a
+            href="mailto:khwajaidrees22@gmail.com"
+            onClick={() => setIsMenuOpen(false)}
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-[3px] border border-border-light bg-surface px-3 py-3 text-sm font-bold text-text-primary transition-smooth hover:border-text-primary"
+          >
+            <Mail size={17} aria-hidden="true" />
+            EMAIL ME
+          </a>
           <button
             type="button"
             onClick={() => scrollToSection('contact')}
