@@ -32,12 +32,12 @@ export default function Header() {
           </a>
         </div>
 
-        <nav className="flex items-center justify-self-center gap-2 text-sm uppercase text-text-secondary max-[900px]:hidden">
+        <nav className="flex items-center justify-self-center gap-3 text-sm uppercase text-text-secondary max-[900px]:hidden">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className="nav-pill display-face inline-flex min-h-[46px] items-center whitespace-nowrap rounded-[3px] border border-border-light px-4 py-2 text-[16px] font-normal leading-none text-text-primary transition-smooth hover:border-text-primary"
+              className="nav-pill display-face inline-flex min-h-[54px] items-center whitespace-nowrap rounded-[3px] border border-border-light px-5 py-3 text-[18px] font-normal leading-none tracking-[0.08em] text-text-primary transition-smooth hover:border-text-primary"
             >
               <span>{item.label}</span>
             </button>
@@ -46,7 +46,7 @@ export default function Header() {
 
         <button
           onClick={() => scrollToSection('contact')}
-          className="contact-nav-button display-face whitespace-nowrap rounded-[3px] border border-text-primary bg-text-primary px-7 py-3 text-[16px] font-normal leading-none text-cream transition-smooth max-[900px]:hidden"
+          className="contact-nav-button display-face whitespace-nowrap rounded-[3px] border border-text-primary bg-text-primary px-8 py-3 text-[18px] font-normal leading-none tracking-[0.08em] text-cream transition-smooth max-[900px]:hidden"
         >
           <span className="contact-label text-cream transition-smooth">CONTACT</span>
         </button>
