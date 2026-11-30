@@ -247,8 +247,19 @@ svg {
 .skills-marquee:hover .skills-marquee-track { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
-  .skills-marquee { overflow-x: auto; }
-  .skills-marquee-track { animation: none; }
+  .skills-marquee { overflow: visible; }
+  .skills-marquee-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+  }
+  .skills-marquee-track > ul:first-child {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
   .skills-marquee-track > ul:nth-child(2) { display: none; }
 }
 
