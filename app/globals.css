@@ -244,9 +244,12 @@ svg {
 }
 
 .skills-marquee-track { animation: skills-marquee 36s linear infinite; }
-.skills-marquee:hover .skills-marquee-track { animation-play-state: paused; }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 899px) {
+  .skills-marquee:hover .skills-marquee-track { animation-play-state: paused; }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 899px) {
   .skills-marquee { overflow: visible; }
   .skills-marquee-track {
     width: 100%;

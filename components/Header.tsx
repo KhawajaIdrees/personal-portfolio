@@ -33,7 +33,7 @@ export default function Header() {
           <span>khwajaidrees22@gmail.com</span>
         </a>
 
-        <nav className="flex items-center justify-self-center gap-3 text-sm uppercase text-text-secondary max-[900px]:hidden xl:gap-4">
+        <nav className="flex items-center justify-self-center gap-3 text-sm uppercase text-text-secondary max-[900px]:hidden xl:gap-10">
           {navItems.map((item) => (
             <button
               key={item.id}
