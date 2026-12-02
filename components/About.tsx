@@ -1,17 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
 
 export default function About() {
   const sectionRef = useRef<HTMLElement | null>(null)
   const [isVisible, setIsVisible] = useState(false)
-
-  const infoRows = [
-    { label: 'EDUCATION', value: 'BS Information Technology' },
-    { label: 'PROJECTS', value: '5+ completed' },
-    { label: 'LOCATION', value: 'Based, Pakistan' },
-  ]
 
   useEffect(() => {
     const section = sectionRef.current
@@ -49,48 +42,58 @@ export default function About() {
         </div>
       </div>
 
-      <div className="relative z-10 grid items-start gap-14 max-md:text-center md:grid-cols-[.72fr_1.28fr] md:gap-20">
+      <div className="relative z-10 grid items-stretch gap-8 md:grid-cols-[0.92fr_1.08fr] md:gap-10">
         <div
-          className={`mx-auto transition-all duration-700 delay-100 ease-out ${
+          className={`overflow-hidden border border-border-light bg-surface transition-all duration-700 delay-100 ease-out ${
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
           }`}
         >
-          <h3 className="editorial-face mb-7 max-w-xl text-[32px] leading-[1.12] max-md:text-[28px] md:text-5xl">
-            I&apos;m a passionate developer who loves <br className="hidden md:block" />
-            turning ideas into <strong>real products.</strong>
-          </h3>
-          <p className="editorial-face mb-9 max-w-md text-xl leading-[1.35] text-text-secondary md:text-2xl">
-            My stack includes React, Next.js, ASP.NET, and MERN, with MongoDB, Supabase, and SQL for building responsive web experiences.
-          </p>
-          <Image
-            src="/about-sign.png"
-            alt="Khawaja Idrees signature"
-            width={190}
-            height={78}
-            className="about-signature mx-auto hidden h-auto w-[190px] object-contain object-left opacity-70 md:mx-0 md:block"
-          />
+          <div className="flex h-12 items-center gap-2 border-b border-border-light px-5">
+            <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+            <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+            <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+            <span className="ml-2 font-mono text-xs text-text-secondary">profile.md</span>
+          </div>
+          <div className="space-y-5 px-5 py-7 font-mono text-[13px] leading-[1.9] md:px-7 md:text-[15px]">
+            <p><span className="mr-3 text-[#fb6107]">&gt;</span>cat profile.md</p>
+            <p><span className="mr-3 text-[#fb6107]">&gt;</span>Full-Stack Web Developer</p>
+            <p><span className="mr-3 text-[#fb6107]">&gt;</span>Next.js, React, MERN, TypeScript, ASP.NET</p>
+            <p><span className="mr-3 text-[#fb6107]">&gt;</span>PostgreSQL, SQL, Supabase, MongoDB</p>
+            <p><span className="mr-3 text-[#fb6107]">&gt;</span>building an AI-powered HR induction platform</p>
+            <p><span className="mr-3 text-[#fb6107]">&gt;</span>open to remote opportunities</p>
+          </div>
         </div>
 
         <div
-          className={`flex flex-col items-start pt-1 max-md:mx-auto max-md:items-center max-md:text-center transition-all duration-700 delay-200 ease-out md:border-l md:border-border-light md:pl-10 md:pt-2 ${
+          className={`flex min-h-[320px] flex-col justify-between border-l border-border-light pl-6 transition-all duration-700 delay-200 ease-out md:pl-10 ${
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
           }`}
         >
-          <div className="w-full max-w-lg space-y-3">
-            {infoRows.map((row, index) => {
-              return (
-                <div
-                  key={row.label}
-                  style={{ transitionDelay: isVisible ? `${300 + index * 120}ms` : '0ms' }}
-                  className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] items-center gap-x-8 py-2 text-left transition-all duration-500 ease-out sm:gap-x-16 ${
-                    isVisible ? 'translate-x-0 opacity-100' : 'translate-x-3 opacity-0'
-                  }`}
-                >
-                  <p className="editorial-face shrink-0 text-xl leading-[1.35] text-text-secondary md:text-2xl">{row.label}</p>
-                  <p className="text-right text-sm font-normal leading-relaxed md:text-base">{row.value}</p>
-                </div>
-              )
-            })}
+          <div className="editorial-face max-w-2xl space-y-6 text-lg leading-[1.55] text-text-secondary md:text-[22px]">
+            <p>
+              <strong className="font-semibold text-text-primary">Full-stack developer</strong> specializing in
+              Next.js, React, TypeScript, and ASP.NET. I build production-ready web applications
+              with Supabase, PostgreSQL, Tailwind CSS, and modern deployment workflows.
+            </p>
+            <p>
+              Currently developing an AI-powered HR induction platform, focused on automating
+              candidate screening and onboarding while creating reliable, practical user experiences.
+            </p>
+            <p>
+              BS Information Technology student at Bahria University, continuously developing my
+              skills in full-stack engineering, AI integrations, and cloud-ready applications.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-8">
+            <div>
+              <p className="text-[#fb6107] text-[52px] font-bold leading-none md:text-[64px]">5+</p>
+              <p className="mt-3 text-[10px] font-semibold tracking-[0.24em] text-text-secondary">PROJECTS SHIPPED</p>
+            </div>
+            <div>
+              <p className="text-[#fb6107] text-[52px] font-bold leading-none md:text-[64px]">10+</p>
+              <p className="mt-3 text-[10px] font-semibold tracking-[0.24em] text-text-secondary">TECHNOLOGIES USED</p>
+            </div>
           </div>
         </div>
       </div>

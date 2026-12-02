@@ -65,7 +65,7 @@ export default function Contact() {
           </div>
           <div className="flex items-start justify-center gap-3 md:justify-start">
             <MapPin size={18} className="mt-1 opacity-70 flex-shrink-0" />
-            <span>Based, Pakistan</span>
+            <span>Pakistan</span>
           </div>
         </div>
 

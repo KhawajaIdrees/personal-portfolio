@@ -39,7 +39,7 @@ export default function Hero() {
     
     EMAIL: khwajaidrees22@gmail.com
     PHONE: +92 312 4567890
-    LOCATION: Based, Pakistan
+    LOCATION: Pakistan
     
     ═══════════════════════════════════════════════════════════
     EDUCATION
