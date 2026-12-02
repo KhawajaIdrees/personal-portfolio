@@ -30,7 +30,7 @@ export default function Header() {
           className="flex items-center gap-2 whitespace-nowrap rounded-[3px] border border-border-light px-4 py-3 text-sm font-bold text-text-primary transition-smooth hover:border-text-primary max-[900px]:hidden"
         >
           <Mail size={17} strokeWidth={2} />
-          <span>khwajaidrees22@gmail.com</span>
+          <span>EMAIL ME</span>
         </a>
 
         <nav className="flex items-center justify-self-center gap-3 text-sm uppercase text-text-secondary max-[900px]:hidden xl:gap-10">
