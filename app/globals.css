@@ -239,32 +239,25 @@ svg {
 .animate-heartbeat { animation: heartbeat 1.2s ease-in-out infinite; }
 .transition-smooth { transition: all .25s ease; }
 
-@keyframes skills-marquee {
+@keyframes skill-rail-left {
+  from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
-.skills-marquee-track { animation: skills-marquee 36s linear infinite; }
-
-@media (max-width: 899px) {
-  .skills-marquee:hover .skills-marquee-track { animation-play-state: paused; }
+.skill-rail-track {
+  animation: skill-rail-left 38s linear infinite;
+  will-change: transform;
 }
 
-@media (prefers-reduced-motion: reduce) and (max-width: 899px) {
-  .skills-marquee { overflow: visible; }
-  .skills-marquee-track {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    animation: none;
-  }
-  .skills-marquee-track > ul:first-child {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-right: 0;
-  }
-  .skills-marquee-track > ul:nth-child(2) { display: none; }
+.skill-rail-reverse .skill-rail-track {
+  animation-direction: reverse;
+  animation-duration: 38s;
 }
+
+.skill-rail:hover .skill-rail-track {
+  animation-play-state: paused;
+}
+
 
 @media (max-width: 640px) {
   :root { --rail: 0px; }

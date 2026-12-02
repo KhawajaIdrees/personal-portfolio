@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from 'react'
 export default function About() {
   const sectionRef = useRef<HTMLElement | null>(null)
   const [isVisible, setIsVisible] = useState(false)
-
   useEffect(() => {
     const section = sectionRef.current
 
