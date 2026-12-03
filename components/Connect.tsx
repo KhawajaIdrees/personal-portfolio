@@ -1,14 +1,51 @@
 'use client'
 
-import { Github, Linkedin, FileText, Mail, ArrowUpRight, Download, Briefcase } from 'lucide-react'
-import { useState } from 'react'
+import { Github, Linkedin, FileText, Mail, ArrowUpRight, Download, Briefcase, RotateCcw } from 'lucide-react'
+import { useEffect, useState } from 'react'
+
+type BalloonTarget = { id: number; x: number; y: number }
+
+const balloonPositions = [
+  { x: 10, y: 22 },
+  { x: 30, y: 6 },
+  { x: 50, y: 25 },
+  { x: 70, y: 8 },
+  { x: 90, y: 20 },
+  { x: 20, y: 10 },
+  { x: 80, y: 12 },
+  { x: 40, y: 18 },
+]
+
+const createBalloonRound = (): BalloonTarget[] => {
+  const positions = [...balloonPositions]
+  for (let index = positions.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1))
+    ;[positions[index], positions[swapIndex]] = [positions[swapIndex], positions[index]]
+  }
+
+  const count = Math.floor(Math.random() * 3) + 3
+  return positions.slice(0, count).map((position, id) => ({ id, ...position }))
+}
 
 export default function Connect() {
-  const [caughtCount, setCaughtCount] = useState(0)
-  const [thiefIndex, setThiefIndex] = useState(2)
-  const [gameMessage, setGameMessage] = useState('Find the thief and click them.')
-  const lootItems = ['💎', '💻', '📦', '🎒', '🧢']
-  const gameComplete = caughtCount === 3
+  const [poppedBalloons, setPoppedBalloons] = useState<number[]>([])
+  const [balloons, setBalloons] = useState<BalloonTarget[]>(() =>
+    balloonPositions.slice(0, 5).map((position, id) => ({ id, ...position }))
+  )
+  const [showCelebration, setShowCelebration] = useState(false)
+  const gameComplete = poppedBalloons.length === balloons.length
+
+  useEffect(() => {
+    setBalloons(createBalloonRound())
+  }, [])
+
+  useEffect(() => {
+    if (!gameComplete) return
+
+    setShowCelebration(true)
+    const timeoutId = window.setTimeout(() => setShowCelebration(false), 2500)
+    return () => window.clearTimeout(timeoutId)
+  }, [gameComplete])
 
   const connectLinks = [
     {
@@ -53,84 +90,73 @@ export default function Connect() {
         </div>
       </div>
 
-      <div className="grid gap-12 md:grid-cols-[.9fr_1.1fr] md:gap-14">
-        <div id="connect" className="max-md:text-center">
+      <div className="grid gap-y-12 md:grid-cols-[.9fr_1.1fr] md:gap-y-0">
+        <div id="connect" className="max-md:text-center md:border-r md:border-border-light md:pr-10">
           <h3 className="editorial-face mb-5 text-[38px] leading-tight md:text-[46px]">
             <span className="block">Have a project</span>
             <span className="block">or a question?</span>
             <span className="block text-text-secondary">Let&apos;s make it real.</span>
           </h3>
-          <p className="mb-4 text-base leading-relaxed text-text-secondary md:text-lg">
-            I&apos;m always open to new opportunities and exciting projects.
-          </p>
-          <p className="text-sm leading-relaxed text-text-secondary md:text-base">
-            Got a half-formed idea? Perfect. That&apos;s where the best work begins.
-          </p>
 
-          <div className="mt-8 border-t border-border-light pt-5">
+          <div className="mt-8">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-text-secondary">PIXEL PURSUIT</p>
+              <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-text-secondary">BALLOON BREAK</p>
               <p className="font-mono text-[11px] text-text-secondary" aria-live="polite">
-                {caughtCount}/3 caught
+                {poppedBalloons.length}/{balloons.length} popped
               </p>
             </div>
-            <p className="mt-2 text-sm text-text-secondary">Catch the thief three times. Keep the loot safe.</p>
+            <p className="mt-2 text-sm text-text-secondary">Pop every balloon.</p>
 
-            <div className="mt-4 grid grid-cols-5 gap-2">
-              {lootItems.map((item, index) => {
-                const isThief = index === thiefIndex
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    aria-label={isThief ? 'Catch the thief' : 'Check this item'}
-                    disabled={gameComplete}
-                    onClick={() => {
-                      if (gameComplete) return
-                      if (!isThief) {
-                        setGameMessage('Just loot. Keep looking!')
-                        return
-                      }
-
-                      const nextCount = caughtCount + 1
-                      setCaughtCount(nextCount)
-                      if (nextCount === 3) {
-                        setGameMessage('Caught! Loot recovered. No pixels harmed.')
-                      } else {
-                        setThiefIndex((current) => (current + 2) % lootItems.length)
-                        setGameMessage('Caught! They slipped away—find them again.')
-                      }
-                    }}
-                    className="grid aspect-square place-items-center border border-border-light text-xl transition-smooth hover:-translate-y-1 hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary disabled:cursor-default disabled:hover:translate-y-0"
-                  >
-                    {isThief ? (gameComplete ? '😅' : '🥷') : item}
-                  </button>
-                )
-              })}
-            </div>
-
-            <div className="mt-3 flex min-h-7 items-center justify-between gap-3">
-              <p className="text-xs text-text-secondary" aria-live="polite">
-                {gameMessage}
-              </p>
-              {gameComplete && (
+            <div className="relative mt-4 h-[88px]">
+              {gameComplete && showCelebration ? (
+                <div className="flex h-full w-full items-center justify-center animate-fadeInUp" role="status" aria-live="polite">
+                  <p className="display-face text-center text-[32px] leading-none text-text-secondary md:text-[40px]">
+                    YAY! GOOD JOB!
+                  </p>
+                </div>
+              ) : gameComplete ? (
                 <button
                   type="button"
                   onClick={() => {
-                    setCaughtCount(0)
-                    setThiefIndex((current) => (current + 1) % lootItems.length)
-                    setGameMessage('Find the thief and click them.')
+                    setPoppedBalloons([])
+                    setShowCelebration(false)
+                    setBalloons(createBalloonRound())
                   }}
-                  className="text-[10px] font-bold tracking-widest text-text-primary transition-smooth hover:opacity-70"
+                  className="inline-flex h-full w-full animate-fadeInUp items-center justify-center gap-2 text-sm font-normal text-black transition-smooth hover:opacity-70"
                 >
+                  <RotateCcw size={15} strokeWidth={1.7} aria-hidden="true" />
                   PLAY AGAIN
                 </button>
+              ) : (
+                balloons
+                  .filter((balloon) => !poppedBalloons.includes(balloon.id))
+                  .map((balloon) => (
+                    <button
+                      key={balloon.id}
+                      type="button"
+                      aria-label="Pop balloon"
+                      onClick={() => {
+                        setPoppedBalloons((current) => (
+                          current.includes(balloon.id) ? current : [...current, balloon.id]
+                        ))
+                      }}
+                      style={{ left: `${balloon.x}%`, top: `${balloon.y}%` }}
+                      className="absolute flex h-16 w-10 -translate-x-1/2 flex-col items-center justify-start transition-smooth hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+                    >
+                      <span className="relative mt-1 h-9 w-7 rounded-[50%_50%_46%_46%] bg-text-secondary">
+                        <span className="absolute -bottom-[3px] left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-text-secondary" />
+                      </span>
+                      <span className="h-5 w-px bg-text-secondary" />
+                    </button>
+                  ))
               )}
             </div>
+
+            {!gameComplete && <p className="mt-3 text-xs text-text-secondary">Tap each balloon to pop it.</p>}
           </div>
         </div>
 
-        <nav aria-label="Connect links" className="border-t border-border-light md:pt-2">
+        <nav aria-label="Connect links" className="md:pl-10">
           {connectLinks.map((link) => {
             const Icon = link.icon
             return (
