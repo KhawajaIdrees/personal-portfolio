@@ -1,6 +1,6 @@
 'use client'
 
-import { Github, Linkedin, FileText, Mail, ArrowUpRight, Download, Briefcase, RotateCcw } from 'lucide-react'
+import { Github, Linkedin, FileText, Mail, ArrowUpRight, Download, Briefcase } from 'lucide-react'
 import { useEffect, useState, type CSSProperties } from 'react'
 
 type BalloonTarget = { id: number; x: number; y: number }
@@ -54,7 +54,6 @@ export default function Connect() {
   const [balloons, setBalloons] = useState<BalloonTarget[]>(() =>
     balloonPositions.slice(0, 5).map((position, id) => ({ id, ...position }))
   )
-  const [showCelebration, setShowCelebration] = useState(false)
   const gameComplete = poppedBalloons.length === balloons.length
 
   useEffect(() => {
@@ -64,8 +63,10 @@ export default function Connect() {
   useEffect(() => {
     if (!gameComplete) return
 
-    setShowCelebration(true)
-    const timeoutId = window.setTimeout(() => setShowCelebration(false), 2500)
+    const timeoutId = window.setTimeout(() => {
+      setPoppedBalloons([])
+      setBalloons(createBalloonRound())
+    }, 2500)
     return () => window.clearTimeout(timeoutId)
   }, [gameComplete])
 
@@ -73,7 +74,7 @@ export default function Connect() {
     {
       icon: Briefcase,
       label: 'Fiverr',
-      href: 'https://www.fiverr.com/s/aezdBKQ',
+      href: 'https://www.fiverr.com/s/gvNdB0o',
       isExternal: true,
     },
     {
@@ -130,25 +131,12 @@ export default function Connect() {
             <p className="mt-2 text-sm text-text-secondary">Pop every balloon.</p>
 
             <div className="relative mt-4 h-[88px]">
-              {gameComplete && showCelebration ? (
+              {gameComplete ? (
                 <div className="flex h-full w-full items-center justify-center animate-fadeInUp" role="status" aria-live="polite">
                   <p className="display-face text-center text-[32px] leading-none text-text-secondary md:text-[40px]">
                     YAY! GOOD JOB!
                   </p>
                 </div>
-              ) : gameComplete ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPoppedBalloons([])
-                    setShowCelebration(false)
-                    setBalloons(createBalloonRound())
-                  }}
-                  className="inline-flex h-full w-full animate-fadeInUp items-center justify-center gap-2 text-sm font-normal text-black transition-smooth hover:opacity-70"
-                >
-                  <RotateCcw size={15} strokeWidth={1.7} aria-hidden="true" />
-                  PLAY AGAIN
-                </button>
               ) : (
                 balloons
                   .filter((balloon) => !poppedBalloons.includes(balloon.id))

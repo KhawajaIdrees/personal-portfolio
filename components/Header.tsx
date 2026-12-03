@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Mail, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 
 export default function Header() {
@@ -24,15 +24,7 @@ export default function Header() {
 
   return (
     <header className="absolute left-[var(--rail)] right-0 top-0 z-40 bg-cream max-[900px]:left-0">
-      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-6 px-8 py-5 max-[900px]:flex max-[900px]:items-center max-[900px]:justify-between max-[900px]:px-5 max-[900px]:py-3 lg:px-12">
-        <a
-          href="mailto:khwajaidrees22@gmail.com"
-          className="flex items-center gap-2 whitespace-nowrap rounded-[3px] border border-border-light px-4 py-3 text-sm font-bold text-text-primary transition-smooth hover:border-text-primary max-[900px]:hidden"
-        >
-          <Mail size={17} strokeWidth={2} />
-          <span>EMAIL ME</span>
-        </a>
-
+      <div className="grid grid-cols-[1fr_auto] items-center gap-6 px-8 py-5 max-[900px]:flex max-[900px]:items-center max-[900px]:justify-between max-[900px]:px-5 max-[900px]:py-3 lg:px-12">
         <nav className="flex items-center justify-self-center gap-3 text-sm uppercase text-text-secondary max-[900px]:hidden xl:gap-10">
           {navItems.map((item) => (
             <button
@@ -43,6 +35,13 @@ export default function Header() {
               <span>{item.label}</span>
             </button>
           ))}
+          <a
+            href="/Khawaja-Muhammad-Idrees-Resume.pdf"
+            download="Khawaja-Muhammad-Idrees-Resume.pdf"
+            className="nav-pill display-face inline-flex min-h-[54px] items-center whitespace-nowrap rounded-[3px] border border-border-light px-4 py-3 text-[16px] font-normal leading-none tracking-[0.08em] text-text-primary transition-smooth hover:border-text-primary max-[1100px]:px-3 xl:min-h-[60px] xl:px-5 xl:py-4 xl:text-[20px]"
+          >
+            RESUME
+          </a>
         </nav>
 
         <button
@@ -82,6 +81,14 @@ export default function Header() {
               {item.label}
             </button>
           ))}
+          <a
+            href="/Khawaja-Muhammad-Idrees-Resume.pdf"
+            download="Khawaja-Muhammad-Idrees-Resume.pdf"
+            onClick={() => setIsMenuOpen(false)}
+            className="display-face flex w-full items-center border-b border-border-light px-4 py-3 text-left text-[18px] font-normal leading-none text-text-primary"
+          >
+            RESUME
+          </a>
           <button
             type="button"
             onClick={() => scrollToSection('contact')}
