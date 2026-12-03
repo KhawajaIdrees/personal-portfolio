@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { Mail, Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 
@@ -53,8 +52,8 @@ export default function Header() {
           <span className="contact-label text-cream transition-smooth">CONTACT</span>
         </button>
 
-        <a href="/" aria-label="Khawaja Idrees home" className="hidden max-[900px]:block">
-          <Image src="/icon.svg" alt="" width={40} height={40} priority />
+        <a href="/" aria-label="Khawaja Idrees home" className="brand-mark hidden text-2xl font-black tracking-wide text-text-primary max-[900px]:block">
+          KI
         </a>
 
         <div className="ml-auto hidden items-center gap-2 max-[900px]:flex">

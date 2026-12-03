@@ -73,7 +73,7 @@ export default function Connect() {
     {
       icon: Briefcase,
       label: 'Fiverr',
-      href: 'https://www.fiverr.com/sellers/khwajaidrees535/edit',
+      href: 'https://www.fiverr.com/s/aezdBKQ',
       isExternal: true,
     },
     {
@@ -211,7 +211,9 @@ export default function Connect() {
               )}
             </div>
 
-            {!gameComplete && <p className="mt-3 text-xs text-text-secondary">Tap each balloon to pop it.</p>}
+            <div className="mt-3 min-h-7">
+              {!gameComplete && <p className="text-xs text-text-secondary">Tap each balloon to pop it.</p>}
+            </div>
           </div>
         </div>
 
