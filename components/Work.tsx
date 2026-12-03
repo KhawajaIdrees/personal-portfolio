@@ -83,18 +83,16 @@ export default function Work() {
             </div>
 
             {project.preview && (
-              <div className="relative col-span-2 hidden h-0 w-full md:col-span-1 md:col-start-2 md:row-start-1 md:block">
-                <Image
-                  src={project.preview}
-                  alt={`${project.name} website preview`}
-                  width={240}
-                  height={118}
-                  quality={100}
-                  sizes="(min-width: 1024px) 240px, 184px"
-                  loading="lazy"
-                  className="absolute left-[-29px] top-1/2 z-20 h-[90px] w-[184px] -translate-y-1/2 scale-95 rounded-xl border border-[#999999] object-cover opacity-0 transition-smooth group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 lg:h-[118px] lg:w-[240px]"
-                />
-              </div>
+              <Image
+                src={project.preview}
+                alt={`${project.name} website preview`}
+                width={240}
+                height={118}
+                quality={100}
+                sizes="(min-width: 1024px) 208px, 144px"
+                loading="lazy"
+                className="col-span-2 hidden h-[90px] w-full scale-95 rounded-xl border border-[#999999] object-cover opacity-0 transition-smooth group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 md:col-span-1 md:col-start-2 md:row-start-1 md:block lg:h-[118px]"
+              />
             )}
 
           </a>

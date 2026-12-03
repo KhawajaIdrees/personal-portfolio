@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { Mail, Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 
@@ -52,12 +53,8 @@ export default function Header() {
           <span className="contact-label text-cream transition-smooth">CONTACT</span>
         </button>
 
-        <a
-          href="mailto:khwajaidrees22@gmail.com"
-          className="hidden items-center gap-2 whitespace-nowrap rounded-[3px] border border-border-light px-3 py-2 text-xs font-bold text-text-primary transition-smooth hover:border-text-primary max-[900px]:flex"
-        >
-          <Mail size={15} strokeWidth={2} />
-          <span>EMAIL ME</span>
+        <a href="/" aria-label="Khawaja Idrees home" className="hidden max-[900px]:block">
+          <Image src="/icon.svg" alt="" width={40} height={40} priority />
         </a>
 
         <div className="ml-auto hidden items-center gap-2 max-[900px]:flex">
