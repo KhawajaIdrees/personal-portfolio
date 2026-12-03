@@ -40,7 +40,7 @@ export default function Header() {
             download="Khawaja-Muhammad-Idrees-Resume.pdf"
             className="nav-pill display-face inline-flex min-h-[54px] items-center whitespace-nowrap rounded-[3px] border border-border-light px-4 py-3 text-[16px] font-normal leading-none tracking-[0.08em] text-text-primary transition-smooth hover:border-text-primary max-[1100px]:px-3 xl:min-h-[60px] xl:px-5 xl:py-4 xl:text-[20px]"
           >
-            RESUME
+            <span>RESUME</span>
           </a>
         </nav>
 
