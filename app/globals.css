@@ -235,6 +235,31 @@ svg {
 .animate-slideOut { animation: slideOut .3s ease; }
 .animate-rotate-slow { animation: rotate 30s linear infinite; }
 .animate-heartbeat { animation: heartbeat 1.2s ease-in-out infinite; }
+.animate-balloon-tear { animation: balloon-tear .18s ease-in forwards; }
+
+.balloon-shard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 8px;
+  background-color: var(--muted);
+  animation: balloon-shard-burst .45s ease-out forwards;
+  animation-delay: var(--burst-delay, 0s);
+}
+
+@keyframes balloon-tear {
+  to { transform: scale(.2) rotate(18deg); opacity: 0; }
+}
+
+@keyframes balloon-shard-burst {
+  0% { transform: translate(-50%, -50%) scale(.3); opacity: 0; }
+  15% { opacity: 1; }
+  100% {
+    transform: translate(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y))) rotate(var(--burst-rotate)) scale(.8);
+    opacity: 0;
+  }
+}
 .transition-smooth { transition: all .25s ease; }
 
 @keyframes skill-rail-left {

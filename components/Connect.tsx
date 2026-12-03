@@ -1,9 +1,17 @@
 'use client'
 
 import { Github, Linkedin, FileText, Mail, ArrowUpRight, Download, Briefcase, RotateCcw } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 
 type BalloonTarget = { id: number; x: number; y: number }
+type BalloonShard = { x: number; y: number; rotation: number; delay: number }
+type PoppingBalloon = { id: number; shards: BalloonShard[] }
+type BalloonShardStyle = CSSProperties & {
+  '--burst-x': string
+  '--burst-y': string
+  '--burst-rotate': string
+  '--burst-delay': string
+}
 
 const balloonPositions = [
   { x: 10, y: 22 },
@@ -27,8 +35,22 @@ const createBalloonRound = (): BalloonTarget[] => {
   return positions.slice(0, count).map((position, id) => ({ id, ...position }))
 }
 
+const createBalloonShards = (): BalloonShard[] =>
+  Array.from({ length: 6 }, (_, index) => {
+    const angle = Math.random() * Math.PI * 2
+    const distance = 30 + Math.random() * 28
+
+    return {
+      x: Math.round(Math.cos(angle) * distance),
+      y: Math.round(Math.sin(angle) * distance),
+      rotation: Math.round(Math.random() * 360 - 180),
+      delay: index * 0.02,
+    }
+  })
+
 export default function Connect() {
   const [poppedBalloons, setPoppedBalloons] = useState<number[]>([])
+  const [poppingBalloons, setPoppingBalloons] = useState<PoppingBalloon[]>([])
   const [balloons, setBalloons] = useState<BalloonTarget[]>(() =>
     balloonPositions.slice(0, 5).map((position, id) => ({ id, ...position }))
   )
@@ -130,25 +152,62 @@ export default function Connect() {
               ) : (
                 balloons
                   .filter((balloon) => !poppedBalloons.includes(balloon.id))
-                  .map((balloon) => (
-                    <button
-                      key={balloon.id}
-                      type="button"
-                      aria-label="Pop balloon"
-                      onClick={() => {
-                        setPoppedBalloons((current) => (
-                          current.includes(balloon.id) ? current : [...current, balloon.id]
-                        ))
-                      }}
-                      style={{ left: `${balloon.x}%`, top: `${balloon.y}%` }}
-                      className="absolute flex h-16 w-10 -translate-x-1/2 flex-col items-center justify-start transition-smooth hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
-                    >
-                      <span className="relative mt-1 h-9 w-7 rounded-[50%_50%_46%_46%] bg-text-secondary">
-                        <span className="absolute -bottom-[3px] left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-text-secondary" />
-                      </span>
-                      <span className="h-5 w-px bg-text-secondary" />
-                    </button>
-                  ))
+                  .map((balloon) => {
+                    const poppingBalloon = poppingBalloons.find(({ id }) => id === balloon.id)
+
+                    return (
+                      <button
+                        key={balloon.id}
+                        type="button"
+                        aria-label="Pop balloon"
+                        disabled={Boolean(poppingBalloon)}
+                        onClick={() => setPoppingBalloons((current) => (
+                          current.some(({ id }) => id === balloon.id)
+                            ? current
+                            : [...current, { id: balloon.id, shards: createBalloonShards() }]
+                        ))}
+                        style={{ left: `${balloon.x}%`, top: `${balloon.y}%` }}
+                        className="absolute flex h-16 w-10 -translate-x-1/2 flex-col items-center justify-start transition-smooth hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+                      >
+                        <span className="relative mt-1 h-9 w-7">
+                          <span
+                            className={`absolute inset-0 rounded-[50%_50%_46%_46%] bg-text-secondary ${
+                              poppingBalloon ? 'animate-balloon-tear' : ''
+                            }`}
+                          >
+                            <span className="absolute -bottom-[3px] left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-text-secondary" />
+                          </span>
+                          {poppingBalloon?.shards.map((shard, index) => {
+                            const shardStyle: BalloonShardStyle = {
+                              '--burst-x': `${shard.x}px`,
+                              '--burst-y': `${shard.y}px`,
+                              '--burst-rotate': `${shard.rotation}deg`,
+                              '--burst-delay': `${shard.delay}s`,
+                            }
+
+                            return (
+                              <span
+                                key={index}
+                                className="balloon-shard"
+                                style={shardStyle}
+                                onAnimationEnd={index === poppingBalloon.shards.length - 1 ? () => {
+                                  setPoppedBalloons((current) => (
+                                    current.includes(balloon.id) ? current : [...current, balloon.id]
+                                  ))
+                                  setPoppingBalloons((current) => current.filter(({ id }) => id !== balloon.id))
+                                } : undefined}
+                              />
+                            )
+                          })}
+                        </span>
+                        <span
+                          className={`h-5 w-px bg-text-secondary ${
+                            poppingBalloon ? 'animate-balloon-tear' : ''
+                          }`}
+                        />
+                      </button>
+                    )
+                  })
               )}
             </div>
 
