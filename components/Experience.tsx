@@ -3,16 +3,16 @@
 export default function Experience() {
   const experiences = [
     {
-      date: 'Jul – Aug 2025',
-      title: 'AI Web Developer',
-      company: 'Nexium Technologies',
-      description: 'Completed an internship focused on developing AI-integrated web experiences.',
-    },
-    {
       date: 'Jun 2026 – Present',
       title: 'Internee Web Developer',
       company: 'Bahria University',
       description: 'Supporting web-focused initiatives through hands-on learning and practical development.',
+    },
+    {
+      date: 'Jul – Aug 2025',
+      title: 'AI Web Developer',
+      company: 'Nexium Technologies',
+      description: 'Completed an internship focused on developing AI-integrated web experiences.',
     },
     {
       date: '2023 – Present',
@@ -35,7 +35,7 @@ export default function Experience() {
       <div className="relative border-t border-text-primary">
         <div className="grid grid-cols-1 gap-10 max-md:text-center md:grid-cols-3 md:gap-10">
           {experiences.map((exp, i) => (
-            <div key={i} className="relative pt-7">
+            <div key={exp.title} className="relative pt-7">
               <div className="absolute -top-[5px] left-0 h-2 w-2 rounded-full bg-text-primary"></div>
               <p className="display-face mb-5 text-[52px] leading-none text-text-primary md:text-[64px] lg:text-[76px]">
                 {String(i + 1).padStart(2, '0')}

@@ -38,8 +38,6 @@ export default function Hero() {
     Frontend Developer & UI/UX Enthusiast
     
     EMAIL: khwajaidrees22@gmail.com
-    PHONE: +92 312 4567890
-    LOCATION: Pakistan
     
     ═══════════════════════════════════════════════════════════
     EDUCATION

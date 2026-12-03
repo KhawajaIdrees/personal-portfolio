@@ -6,7 +6,6 @@ import Skills from '@/components/Skills'
 import Work from '@/components/Work'
 import Experience from '@/components/Experience'
 import Connect from '@/components/Connect'
-import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 
 export default function Home() {
@@ -21,7 +20,6 @@ export default function Home() {
         <Work />
         <Experience />
         <Connect />
-        <Contact />
         <Footer />
       </main>
     </div>
