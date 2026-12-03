@@ -172,8 +172,6 @@ svg {
 .section-label { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .display-face { font-family: 'Bebas Neue', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-weight: 700; }
 .editorial-face { font-family: Georgia, 'Times New Roman', serif; }
-.sidebar-mark { font-family: 'Lucida Handwriting', 'Segoe Script', 'Brush Script MT', cursive; font-size: 34px; font-style: normal; font-weight: 400; line-height: 1; letter-spacing: -.08em; }
-.sidebar-mark { font-family: 'Monotype Corsiva', 'Edwardian Script ITC', 'Kunstler Script', 'Segoe Script', cursive; font-size: 34px; font-style: italic; font-weight: 400; line-height: 1; letter-spacing: -.08em; }
 .hairline { height: 1px; background: var(--ink); }
 .focus-ring:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
@@ -275,10 +273,6 @@ svg {
   .msg-e { font-size: .875rem; }
 }
 
-.sidebar-mark{
-  padding: 10px;
-  font-weight: 700;
-}
 .nav{
   display: flex;
   align-items: center;

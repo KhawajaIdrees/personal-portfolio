@@ -52,6 +52,14 @@ export default function Header() {
           <span className="contact-label text-cream transition-smooth">CONTACT</span>
         </button>
 
+        <a
+          href="mailto:khwajaidrees22@gmail.com"
+          className="hidden items-center gap-2 whitespace-nowrap rounded-[3px] border border-border-light px-3 py-2 text-xs font-bold text-text-primary transition-smooth hover:border-text-primary max-[900px]:flex"
+        >
+          <Mail size={15} strokeWidth={2} />
+          <span>EMAIL ME</span>
+        </a>
+
         <div className="ml-auto hidden items-center gap-2 max-[900px]:flex">
           <ThemeToggle />
           <button
@@ -78,14 +86,6 @@ export default function Header() {
               {item.label}
             </button>
           ))}
-          <a
-            href="mailto:khwajaidrees22@gmail.com"
-            onClick={() => setIsMenuOpen(false)}
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-[3px] border border-border-light bg-surface px-3 py-3 text-sm font-bold text-text-primary transition-smooth hover:border-text-primary"
-          >
-            <Mail size={17} aria-hidden="true" />
-            EMAIL ME
-          </a>
           <button
             type="button"
             onClick={() => scrollToSection('contact')}

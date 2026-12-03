@@ -122,7 +122,7 @@ export default function Hero() {
             onClick={handleDownloadCV}
             className="flex h-12 w-[190px] items-center justify-center gap-2 border border-text-primary text-sm font-semibold text-text-primary transition-smooth hover:bg-text-primary hover:text-cream max-md:w-56"
           >
-            DOWNLOAD CV
+            RESUME
             <Download size={14} />
           </button>
         </div>
@@ -142,10 +142,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll Circle */}
-      <button onClick={() => scrollToSection('about')} aria-label="Scroll to explore" className="absolute bottom-16 right-12 h-28 w-28 overflow-visible border-0 p-0 opacity-85 no-underline max-md:hidden">
-        <img src="/scroll-to-explore.png" alt="Scroll to explore" className="h-full w-full object-contain" />
-      </button>
     </section>
   )
 }

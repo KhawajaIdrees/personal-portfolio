@@ -54,12 +54,12 @@ export default function About() {
             <span className="ml-2 font-mono text-xs text-text-secondary">profile.md</span>
           </div>
           <div className="space-y-5 px-5 py-7 font-mono text-[13px] leading-[1.9] md:px-7 md:text-[15px]">
-            <p><span className="mr-3 text-[#fb6107]">&gt;</span>cat profile.md</p>
-            <p><span className="mr-3 text-[#fb6107]">&gt;</span>Full-Stack Web Developer</p>
-            <p><span className="mr-3 text-[#fb6107]">&gt;</span>Next.js, React, MERN, TypeScript, ASP.NET</p>
-            <p><span className="mr-3 text-[#fb6107]">&gt;</span>PostgreSQL, SQL, Supabase, MongoDB</p>
-            <p><span className="mr-3 text-[#fb6107]">&gt;</span>building an AI-powered HR induction platform</p>
-            <p><span className="mr-3 text-[#fb6107]">&gt;</span>open to remote opportunities</p>
+            <p><span className="mr-3 text-text-secondary">&gt;</span>cat profile.md</p>
+            <p><span className="mr-3 text-text-secondary">&gt;</span>Full-Stack Web Developer</p>
+            <p><span className="mr-3 text-text-secondary">&gt;</span>Next.js, React, MERN, TypeScript, ASP.NET</p>
+            <p><span className="mr-3 text-text-secondary">&gt;</span>PostgreSQL, SQL, Supabase, MongoDB</p>
+            <p><span className="mr-3 text-text-secondary">&gt;</span>building an AI-powered HR induction portal for Bahria University</p>
+            <p><span className="mr-3 text-text-secondary">&gt;</span>open to remote opportunities</p>
           </div>
         </div>
 
@@ -75,22 +75,25 @@ export default function About() {
               with Supabase, PostgreSQL, Tailwind CSS, and modern deployment workflows.
             </p>
             <p>
-              Currently developing an AI-powered HR induction platform, focused on automating
-              candidate screening and onboarding while creating reliable, practical user experiences.
+              Currently building an{' '}
+              <strong className="font-semibold text-text-primary">AI-powered HR induction portal for Bahria University</strong>,
+              focused on automating candidate screening and onboarding while creating reliable,
+              practical user experiences.
             </p>
             <p>
-              BS Information Technology student at Bahria University, continuously developing my
-              skills in full-stack engineering, AI integrations, and cloud-ready applications.
+              <strong className="font-semibold text-text-primary">BS Information Technology student at Bahria University</strong>,
+              continuously developing my skills in full-stack engineering, AI integrations, and
+              cloud-ready applications.
             </p>
           </div>
 
           <div className="mt-10 grid grid-cols-2 gap-8">
             <div>
-              <p className="text-[#fb6107] text-[52px] font-bold leading-none md:text-[64px]">5+</p>
+              <p className="text-text-secondary text-[52px] font-bold leading-none md:text-[64px]">5+</p>
               <p className="mt-3 text-[10px] font-semibold tracking-[0.24em] text-text-secondary">PROJECTS SHIPPED</p>
             </div>
             <div>
-              <p className="text-[#fb6107] text-[52px] font-bold leading-none md:text-[64px]">10+</p>
+              <p className="text-text-secondary text-[52px] font-bold leading-none md:text-[64px]">10+</p>
               <p className="mt-3 text-[10px] font-semibold tracking-[0.24em] text-text-secondary">TECHNOLOGIES USED</p>
             </div>
           </div>
