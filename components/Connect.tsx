@@ -54,7 +54,7 @@ export default function Connect() {
   const [balloons, setBalloons] = useState<BalloonTarget[]>(() =>
     balloonPositions.slice(0, 5).map((position, id) => ({ id, ...position }))
   )
-  const gameComplete = poppedBalloons.length === balloons.length
+  const gameComplete = poppedBalloons.length === balloons.length && poppingBalloons.length === 0
 
   useEffect(() => {
     setBalloons(createBalloonRound())
@@ -139,7 +139,10 @@ export default function Connect() {
                 </div>
               ) : (
                 balloons
-                  .filter((balloon) => !poppedBalloons.includes(balloon.id))
+                  .filter((balloon) => (
+                    !poppedBalloons.includes(balloon.id) ||
+                    poppingBalloons.some(({ id }) => id === balloon.id)
+                  ))
                   .map((balloon) => {
                     const poppingBalloon = poppingBalloons.find(({ id }) => id === balloon.id)
 
@@ -149,11 +152,16 @@ export default function Connect() {
                         type="button"
                         aria-label="Pop balloon"
                         disabled={Boolean(poppingBalloon)}
-                        onClick={() => setPoppingBalloons((current) => (
-                          current.some(({ id }) => id === balloon.id)
-                            ? current
-                            : [...current, { id: balloon.id, shards: createBalloonShards() }]
-                        ))}
+                        onClick={() => {
+                          setPoppedBalloons((current) => (
+                            current.includes(balloon.id) ? current : [...current, balloon.id]
+                          ))
+                          setPoppingBalloons((current) => (
+                            current.some(({ id }) => id === balloon.id)
+                              ? current
+                              : [...current, { id: balloon.id, shards: createBalloonShards() }]
+                          ))
+                        }}
                         style={{ left: `${balloon.x}%`, top: `${balloon.y}%` }}
                         className="absolute flex h-16 w-10 -translate-x-1/2 flex-col items-center justify-start transition-smooth hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
                       >
@@ -179,9 +187,6 @@ export default function Connect() {
                                 className="balloon-shard"
                                 style={shardStyle}
                                 onAnimationEnd={index === poppingBalloon.shards.length - 1 ? () => {
-                                  setPoppedBalloons((current) => (
-                                    current.includes(balloon.id) ? current : [...current, balloon.id]
-                                  ))
                                   setPoppingBalloons((current) => current.filter(({ id }) => id !== balloon.id))
                                 } : undefined}
                               />

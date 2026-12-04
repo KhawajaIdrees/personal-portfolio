@@ -129,21 +129,21 @@ svg {
 }
 
 .contact-nav-button::before {
-  background: #fb6107;
+  background: var(--paper);
 }
 
 .contact-nav-button:hover::before,
 .contact-nav-button:focus-visible::before {
   height: 100%;
-  background: #fb6107;
+  background: var(--paper);
 }
 
 .contact-nav-button:hover,
 .contact-nav-button:focus-visible {
-  border-color: #fb6107;
+  border-color: var(--ink);
   color: var(--ink);
   transform: translateY(-1px);
-  box-shadow: 0 12px 22px rgba(251, 97, 7, 0.18);
+  box-shadow: 0 8px 18px rgba(5, 5, 5, 0.08);
 }
 
 .contact-nav-button:hover .contact-label,
