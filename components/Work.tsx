@@ -8,8 +8,6 @@ export default function Work() {
     { year: '2026', category: 'AI RESUME BUILDER', name: 'RECRUMA', href: 'https://recruma-3k2a.vercel.app/', preview: '/recruma.png' },
     { year: '2026', category: 'PREMIUM E-COMMERCE', name: 'MORT', href: 'https://mort-pink.vercel.app/', preview: '/mort.png' },
     { year: '2026', category: 'E-COMMERCE STORE', name: "WALK 'N' TALK", href: 'https://walk-n-talk-eight.vercel.app/', preview: '/walk-n-talk.png' },
-    { year: '2026', category: 'RESTAURANT', name: 'ANATOLYA FOOD' },
-    { year: '2025', category: 'LANDSCAPING', name: 'SB SOLARTECH' },
   ]
 
   return (

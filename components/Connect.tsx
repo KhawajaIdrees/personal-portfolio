@@ -1,7 +1,36 @@
 'use client'
 
-import { Github, Linkedin, FileText, Mail, ArrowUpRight, Download, Briefcase } from 'lucide-react'
+import { Github, Linkedin, FileText, Mail, ArrowUpRight, Download } from 'lucide-react'
 import { useEffect, useState, type CSSProperties } from 'react'
+
+const FiverrIcon = ({
+  size = 18,
+  className,
+}: {
+  size?: number
+  className?: string
+  strokeWidth?: number
+}) => (
+  <svg
+    aria-hidden="true"
+    className={className}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
+    <text
+      x="12"
+      y="19"
+      textAnchor="middle"
+      fontFamily="Arial, sans-serif"
+      fontSize="20"
+      fontWeight="700"
+    >
+      f
+    </text>
+  </svg>
+)
 
 type BalloonTarget = { id: number; x: number; y: number }
 type BalloonShard = { x: number; y: number; rotation: number; delay: number }
@@ -72,7 +101,7 @@ export default function Connect() {
 
   const connectLinks = [
     {
-      icon: Briefcase,
+      icon: FiverrIcon,
       label: 'Fiverr',
       href: 'https://www.fiverr.com/s/gvNdB0o',
       isExternal: true,
@@ -222,7 +251,13 @@ export default function Connect() {
                 rel={link.isExternal ? 'noopener noreferrer' : undefined}
                 className="group flex items-center gap-4 border-b border-border-light py-4 transition-smooth hover:bg-surface hover:px-2"
               >
-                <Icon size={18} className="shrink-0 text-text-secondary transition-smooth group-hover:text-text-primary" strokeWidth={1.6} />
+                <Icon
+                  size={18}
+                  className={`shrink-0 text-text-secondary transition-smooth group-hover:text-text-primary ${
+                    link.label === 'Fiverr' ? 'scale-[1.5]' : ''
+                  }`}
+                  strokeWidth={1.6}
+                />
                 <span className="display-face min-w-0 text-[27px] leading-none transition-smooth group-hover:text-text-primary md:text-[32px]">
                   {link.label}
                 </span>

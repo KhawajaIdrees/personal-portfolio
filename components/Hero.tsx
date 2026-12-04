@@ -131,15 +131,6 @@ export default function Hero() {
         </button>
       </div>
 
-      {/* Decorative Elements */}
-      <div className="absolute right-10 top-28 z-10 opacity-45 max-md:hidden">
-        <div className="grid grid-cols-6 gap-[11px]">
-          {[...Array(36)].map((_, i) => (
-            <div key={i} className="h-[3px] w-[3px] rounded-full bg-text-primary"></div>
-          ))}
-        </div>
-      </div>
-
     </section>
   )
 }
