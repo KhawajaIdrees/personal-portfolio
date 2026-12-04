@@ -17,18 +17,12 @@ const FiverrIcon = ({
     width={size}
     height={size}
     viewBox="0 0 24 24"
-    fill="currentColor"
   >
-    <text
-      x="12"
-      y="19"
-      textAnchor="middle"
-      fontFamily="Arial, sans-serif"
-      fontSize="20"
-      fontWeight="700"
-    >
-      f
-    </text>
+    <circle cx="12" cy="12" r="12" fill="var(--ink)" />
+    <path
+      d="M5.8 9.2h12.4V12H18v7h-3.9v-7h-3.3v7H7.2v-7H5.8V9.2zm1.4 0V8.7C7.2 6.3 8.7 5 11 5h3.2v2.8h-2.4c-.7 0-1 .3-1 1v.4H7.2z"
+      fill="var(--paper)"
+    />
   </svg>
 )
 
