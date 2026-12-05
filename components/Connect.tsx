@@ -104,6 +104,7 @@ export default function Connect() {
       icon: Mail,
       label: 'Email',
       href: 'mailto:khwajaidrees22@gmail.com',
+      preview: 'khwajaidrees22@gmail.com',
     },
     {
       icon: FileText,
@@ -116,12 +117,14 @@ export default function Connect() {
       icon: Linkedin,
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/khawaja-idrees-227a0b330/',
+      preview: 'https://www.linkedin.com/in/khawaja-idrees-227a0b330/',
       isExternal: true,
     },
     {
       icon: Github,
       label: 'GitHub',
       href: 'https://github.com/KhawajaIdrees',
+      preview: 'https://github.com/KhawajaIdrees',
       isExternal: true,
     },
   ]
@@ -243,7 +246,7 @@ export default function Connect() {
                 download={link.download}
                 target={link.isExternal ? '_blank' : undefined}
                 rel={link.isExternal ? 'noopener noreferrer' : undefined}
-                className="group flex items-center gap-4 border-b border-border-light py-4 transition-smooth hover:bg-surface hover:px-2"
+                className="group relative flex items-center gap-4 border-b border-border-light py-4 transition-smooth hover:bg-surface hover:px-2"
               >
                 <Icon
                   size={18}
@@ -255,6 +258,11 @@ export default function Connect() {
                 <span className="display-face min-w-0 text-[27px] leading-none transition-smooth group-hover:text-text-primary md:text-[32px]">
                   {link.label}
                 </span>
+                {link.preview && (
+                  <span role="tooltip" className="pointer-events-none absolute bottom-full right-0 z-20 mb-2 max-w-[min(80vw,420px)] -translate-y-1 break-all rounded border border-border-light bg-cream px-3 py-2 font-mono text-xs leading-relaxed text-text-primary opacity-0 shadow-lg transition-all group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                    {link.preview}
+                  </span>
+                )}
                 {link.isDownload ? (
                   <Download size={15} className="ml-auto shrink-0 text-text-primary opacity-60" />
                 ) : (
