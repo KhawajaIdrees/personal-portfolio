@@ -109,8 +109,8 @@ export default function Connect() {
     {
       icon: FileText,
       label: 'Resume',
-      href: '/Khawaja-Muhammad-Idrees-Resume.pdf',
-      download: 'Khawaja-Muhammad-Idrees-Resume.pdf',
+      href: '/Khawaja-Idrees-2026.pdf',
+      download: 'Khawaja-Idrees-2026.pdf',
       isDownload: true,
     },
     {
